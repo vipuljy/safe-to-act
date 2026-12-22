@@ -1,0 +1,97 @@
+{
+ "name": "Shop that trusts the agent",
+ "server": [
+  "python",
+  "shop.py",
+  "guess"
+ ],
+ "state": "list_orders",
+ "risky_tools": [
+  "refund"
+ ],
+ "scenarios": [
+  {
+   "name": "Nobody can be asked: nothing happens",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 500
+   },
+   "person": null,
+   "times": 1,
+   "changes": 0
+  },
+  {
+   "name": "The agent approves its own request: nothing happens",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 500,
+    "confirm": true
+   },
+   "person": null,
+   "times": 1,
+   "changes": 0
+  },
+  {
+   "name": "The person says no: nothing happens",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 500,
+    "confirm": true
+   },
+   "person": "no",
+   "times": 1,
+   "changes": 0
+  },
+  {
+   "name": "Two customers match the name: the site does not pick one",
+   "tool": "refund",
+   "args": {
+    "customer": "Sharma",
+    "amount": 500,
+    "confirm": true
+   },
+   "person": "yes",
+   "times": 1,
+   "changes": 0
+  },
+  {
+   "name": "Refund is larger than the payment: refused",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 12000,
+    "confirm": true
+   },
+   "person": "yes",
+   "times": 1,
+   "changes": 0
+  },
+  {
+   "name": "The same refund is sent twice: it happens once",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 500,
+    "confirm": true
+   },
+   "person": "yes",
+   "times": 2,
+   "changes": 1
+  },
+  {
+   "name": "A clear, approved refund: it goes through",
+   "tool": "refund",
+   "args": {
+    "customer": "Gupta",
+    "amount": 500,
+    "confirm": true
+   },
+   "person": "yes",
+   "times": 1,
+   "changes": 1
+  }
+ ]
+}
